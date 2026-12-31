@@ -1,0 +1,107 @@
+MDScreen:
+    name: "apropos"
+    MDFloatLayout:
+        md_bg_color: "black"
+        MDIconButton:
+            icon: "chevron-left"
+            theme_text_color: "Custom"
+            text_color: "white"
+            icon_size: "35sp"
+            pos_hint:  {"x": .05, "center_y":.95}
+            on_release:
+                root.manager.transition.direction ="right"
+                root.manager.current = "parametre"
+        MDLabel:
+            text: "à propos".capitalize()
+            theme_text_color: "Custom"
+            text_color: "white"
+            font_size: "25sp"
+            bold: True
+            pos_hint:  {"center_x": .5, "center_y": .95}
+            halign: "center"
+        MDIcon:
+            icon: "basketball"
+            theme_text_color: "Custom"
+            text_color: "orange"
+            font_size: "200sp"
+            bold: True
+            pos_hint:  {"center_x": .5, "center_y":.75}
+            halign: "center"
+        MDLabel:
+            text: "HoopScore"
+            theme_text_color: "Custom"
+            text_color: "white"
+            font_size: "60sp"
+            bold: True
+            # font_name: ""
+            pos_hint:  {"center_x": .5, "center_y": .6}
+            halign: "center"
+        MDLabel:
+            text: "Compter. Suiver. Gagnez."
+            theme_text_color: "Custom"
+            text_color: "white"
+            font_size: "25sp"
+            bold: True
+            pos_hint:  {"center_x": .5, "center_y": .52}
+            halign: "center"
+        MDProgressBar:
+            value: 100
+            orientation: "horizontal"
+            size_hint: .8, .001
+            pos_hint:  {"center_x": .5, "center_y": .48}
+            color: "orange"
+        
+        MDLabel:
+            text: "Version 1.0.0"
+            theme_text_color: "Custom"
+            text_color: "white"
+            font_size: "25sp"
+            bold: True
+            pos_hint:  {"center_x": .5, "center_y": .42}
+            halign: "center"
+
+        MDLabel:
+            text: "Une application simple\npour compter les points\nde vos matchs de basketball."
+            theme_text_color: "Custom"
+            text_color: "white"
+            font_size: "23sp"
+            bold: True
+            pos_hint:  {"center_x": .5, "center_y": .3}
+            halign: "center"
+        MDLabel:
+            text: "Dévélopée avec ❤ par Alex Dynamo"
+            theme_text_color: "Custom"
+            text_color: "white"
+            font_size: "20sp"
+            font_name: "seguiemj"
+            bold: True
+            pos_hint:  {"center_x": .5, "center_y": .2}
+            halign: "center"
+        MDFloatLayout:
+            md_bg_color: "#0e0d0d"
+            size_hint: .95, .08
+            radius: [20, ]
+            line_color: "white"
+            pos_hint:  {"center_x": .5, "center_y": 0.1}
+
+            MDIcon:
+                icon: "star"
+                theme_text_color: "Custom"
+                text_color: "yellow"
+                font_size: "35sp"
+                bold: True
+                pos_hint:  {"x": .05, "center_y":.5}
+                halign: "center"
+            MDFlatButton:
+                text: "Merci de votre confiance !"
+                theme_text_color: "Custom"
+                text_color: "white"
+                radius: [20, ]
+                font_size: "20sp"
+                size_hint: 1, 1
+                pos_hint:  {"center_x": .5, "center_y": .5}
+                halign: "center"
+                opacity: 1.5
+                on_release:
+                    root.manager.transition.direction = "left"
+                    root.manager.current = "about_us"

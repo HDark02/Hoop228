@@ -1,0 +1,151 @@
+<Carte_theme@MDFloatLayout>:
+    mode: "Mode sombre"
+    icon_mode: ""
+    active: False
+    radius: [20, ]
+    line_color: "white"
+    pos_hint:  {"center_x": .5, "center_y":.5}
+    md_bg_color: 1, 1, 1, 0.15
+    MDIcon:
+        icon: root.icon_mode
+        theme_text_color: "Custom"
+        text_color: "white"
+        font_size: "35sp"
+        bold: True
+        pos_hint:  {"center_x": .1, "center_y":.5}
+        halign: "center"
+    MDLabel:
+        text: root.mode
+        theme_text_color: "Custom"
+        text_color: "white"
+        font_size: "20sp"
+        bold: True
+        # font_name: ""
+        pos_hint:  {"x": .2, "center_y": .5}
+        # halign: "left"
+    MDSwitch:
+        pos_hint:  {"right": .95, "center_y": .5}
+        theme_text_color: "Custom"
+        active: root.active
+        track_color_active: "orange"
+        thumb_color_active: "white"
+        track_color_inactive: "black"
+        # on_active: print("good")
+
+
+<apropos@MDFloatLayout>:
+    mode: "Mode sombre"
+    icon_mode: ""
+    active: False
+    radius: [20, ]
+    line_color: "white"
+    pos_hint:  {"center_x": .5, "center_y":.5}
+    md_bg_color: 1, 1, 1, 0.15
+    MDFlatButton:
+        text: ""
+        pos_hint:  {"center_x": .5, "center_y":.5}
+        size_hint: 1, .95
+        opacity: 0.1
+        on_release: app.about_us() 
+    MDIcon:
+        icon: root.icon_mode
+        theme_text_color: "Custom"
+        text_color: "white"
+        font_size: "35sp"
+        bold: True
+        pos_hint:  {"center_x": .1, "center_y":.5}
+        halign: "center"
+    MDLabel:
+        text: root.mode
+        theme_text_color: "Custom"
+        text_color: "white"
+        font_size: "20sp"
+        bold: True
+        pos_hint:  {"x": .2, "center_y": .5}
+        # halign: "left"
+    MDIconButton:
+        icon: "chevron-right"
+        theme_text_color: "Custom"
+        text_color: "white"
+        icon_size: "35sp"
+        bold: True
+        pos_hint:  {"right": .95, "center_y": .5}
+
+MDScreen:
+    name: "parametre"
+    MDFloatLayout:
+        md_bg_color: "black"
+        FitImage:
+            source: "image/bg.png"
+            pos_hint:  {"center_x": .5, "center_y":.5}
+        MDIconButton:
+            icon: "chevron-left"
+            theme_text_color: "Custom"
+            text_color: "white"
+            icon_size: "35sp"
+            pos_hint:  {"x": .05, "center_y":.95}
+            on_release:
+                root.manager.transition.direction ="right"
+                root.manager.current = "acceuil"
+        MDLabel:
+            text: "Paramètres"
+            theme_text_color: "Custom"
+            text_color: "white"
+            font_size: "25sp"
+            bold: True
+            pos_hint:  {"center_x": .5, "center_y": .95}
+            halign: "center"
+        MDLabel:
+            text: "Thème"
+            theme_text_color: "Custom"
+            text_color: "white"
+            font_size: "25sp"
+            bold: True
+            # font_name: ""
+            pos_hint:  {"x": .05, "center_y": .85}
+            # halign: "center"
+        MDGridLayout:
+            cols: 1
+            rows: 4
+            spacing: 5
+            pading: 5
+            # md_bg_color: "red"
+            pos_hint: {"center_x": .5, "top": .8}
+            size_hint: .95, .4
+            radius: [20, ]
+            Carte_theme:
+                mode: "Mode sombre"
+                icon_mode: "moon-new"
+                active: True
+            Carte_theme:
+                mode: "son des actions"
+                icon_mode: "volume-high"
+                active: True
+            Carte_theme:
+                mode: "Réinitialiser\nles scores au début"
+                icon_mode: "reload"
+                active: True
+            apropos:
+                mode: "à propos".capitalize()
+                icon_mode: "alert-circle"
+
+        MDFloatLayout:
+            md_bg_color: "#e64900"
+            size_hint: .95, .08
+            radius: [20, ]
+            line_color: "white"
+            pos_hint:  {"center_x": .5, "center_y": 0.2}
+
+            MDFlatButton:
+                text: "à propos de ".capitalize() +"HoopScore"
+                theme_text_color: "Custom"
+                text_color: "white"
+                radius: [20, ]
+                font_size: "20sp"
+                size_hint: 1, 1
+                pos_hint:  {"center_x": .5, "center_y": .5}
+                halign: "center"
+                opacity: 1.5
+                on_release:
+                    root.manager.transition.direction ="left"
+                    root.manager.current = "apropos"
