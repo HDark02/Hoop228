@@ -10,7 +10,7 @@ import webbrowser
 import json
 from datetime import datetime
 import os
-from kivy.core.audio_output import SoundLoader
+from kivy.core.audio import SoundLoader
 from kivymd.toast.kivytoast.kivytoast import toast
 Window.keyboard_anim_args ={'d': .2, 't': 'in_out_expo'}
 Window.softinput_mode = "below_target"
